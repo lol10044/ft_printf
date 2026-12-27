@@ -15,8 +15,8 @@ It prints to standard output and returns the number of characters printed.
 | Conversion | Output |
 |---|---|
 | `%c` | a single character |
-| `%s` | a string (`(null)` if NULL) |
-| `%p` | a pointer address in hexadecimal (`(nil)` if NULL) |
+| `%s` | a string. (`(null)` if NULL) |
+| `%p` | a pointer address in hexadecimal. (`(nil)` if NULL) |
 | `%d`, `%i` | a signed decimal integer |
 | `%u` | an unsigned decimal integer |
 | `%x`, `%X` | lowercase or uppercase hexadecimal |
