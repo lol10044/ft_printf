@@ -14,6 +14,8 @@
 
 int	ft_convert(char c, va_list *args)
 {
+	if (!c)
+		return (-1);
 	if (c == 's')
 		return (ft_putstr(va_arg(*args, char *)));
 	if (c == 'c')
@@ -37,18 +39,24 @@ int	ft_printf(const char *str, ...)
 {
 	va_list	args;
 	int		count;
+	int		ret;
 
+	if (!str)
+		return (-1);
 	count = 0;
 	va_start(args, str);
 	while (*str)
 	{
 		if (*str == '%')
-		{
-			str++;
-			count += ft_convert(*str, &args);
-		}
+			ret = ft_convert(*(++str), &args);
 		else
-			count += ft_putchar(*str);
+			ret = ft_putchar(*str);
+		if (ret < 0)
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += ret;
 		str++;
 	}
 	va_end(args);

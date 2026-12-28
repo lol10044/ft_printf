@@ -2,7 +2,7 @@ NAME	= libftprintf.a
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 LIBFT	= libft/libft.a
-SRCS	= ft_printf.c ft_print_text.c ft_print_nbr.c
+SRCS	= ft_printf.c ft_helper.c ft_putchar2.c
 OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)

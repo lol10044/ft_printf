@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <login>.*
+*This project has been created as part of the 42 curriculum by jialum.*
 
 # ft_printf
 
@@ -44,7 +44,7 @@ cc -Wall -Wextra -Werror main.c libftprintf.a
 
 ## Algorithm and data structure
 
-`ft_printf` reads the format string one character at a time. A normal character is printed directly. After a `%`, the next character is passed to `ft_convert`, which fetches the matching argument with `va_arg` and calls the helper for that type. Every helper returns the number of characters it printed, and `ft_printf` adds these up.
+`ft_printf` reads the format string one character at a time. A normal character is printed directly. After a `%`, the next character is passed to `ft_convert`, which fetches the matching argument with `va_arg` and calls the helper for that type. Every helper returns the number of characters it printed, and `ft_printf` adds these up. If a helper returns a negative result, a `write` has failed, so `ft_printf` stops and returns `-1`.
 
 Numbers are printed recursively: the function calls itself with the number divided by the base, then prints the remainder. This outputs the digits in the right order without a temporary buffer or `malloc`. Hexadecimal digits are looked up in a string, so the same function handles lowercase and uppercase.
 

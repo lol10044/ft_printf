@@ -16,8 +16,7 @@ int	ft_putstr(char *str)
 {
 	if (!str)
 		str = "(null)";
-	ft_putstr_fd(str, 1);
-	return (ft_strlen(str));
+	return (write(1, str, ft_strlen(str)));
 }
 
 int	ft_putnbr(int n)
